@@ -3,8 +3,11 @@
     <del><%= todo.title %></del>
   <% else %>
     <span>
-      <button>Complete</button>
-      <%= todo.title %>
+      <%= form_with model: todo do |f| %>
+        <%= f.hidden_field :completed, value: true %>
+        <%= f.submit "Complete" %>
+        <%= todo.title %>
+      <% end %>
     </span>
   <% end %>
 </div>
