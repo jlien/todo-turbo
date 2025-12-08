@@ -1,0 +1,7 @@
+<%= turbo_stream.append "todos" do %>
+  <%= render 'todo', todo: @todo %>
+<% end %>
+
+<%= turbo_stream.replace "new_todo" do %>
+  <%= render 'form', todo: Todo.new %>
+<% end %>

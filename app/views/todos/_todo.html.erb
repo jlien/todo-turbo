@@ -1,0 +1,10 @@
+<div id="<%= dom_id(todo) %>">
+  <% if todo.completed? %>
+    <del><%= todo.title %></del>
+  <% else %>
+    <span>
+      <button>Complete</button>
+      <%= todo.title %>
+    </span>
+  <% end %>
+</div>

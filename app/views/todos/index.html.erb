@@ -1,0 +1,12 @@
+<h1>TODOs</h1>
+
+<h2>New Todo</h2>
+<%= turbo_frame_tag 'new_todo' do %>
+  <%= render 'form', todo: @todo %>
+<% end %>
+
+<%= turbo_frame_tag 'todos' do %>
+  <% @todos.each do |todo| %>
+    <%= render 'todo', todo: todo %>
+  <% end %>
+<% end %>
