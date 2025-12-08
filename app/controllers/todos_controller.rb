@@ -1,4 +1,5 @@
 class TodosController < ApplicationController
+  before_action :set_todo, only: [ :update, :destroy ]
   def index
     @todo = Todo.new
     @todos = Todo.all
@@ -13,8 +14,14 @@ class TodosController < ApplicationController
   end
 
   def update
-    @todo = Todo.find(params[:id])
     @todo.update(todo_params)
+    respond_to do |format|
+      format.turbo_stream
+    end
+  end
+
+  def destroy
+    @todo.destroy
     respond_to do |format|
       format.turbo_stream
     end
@@ -24,5 +31,9 @@ class TodosController < ApplicationController
 
   def todo_params
     params.require(:todo).permit(:id, :title, :completed)
+  end
+
+  def set_todo
+    @todo = Todo.find(params[:id])
   end
 end

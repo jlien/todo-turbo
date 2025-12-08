@@ -2,11 +2,16 @@ require 'rails_helper'
 
 RSpec.describe TodosController, type: :controller do
   describe "index" do
-    # before { create_list(:todo, 20) }
-    # it "returns the list of TODOs" do
-    #   get :index
-    #   expect(response).to render_template(:index)
-    # end
+    let(:todo_1) { create(:todo, completed: false) }
+    let(:todo_2) { create(:todo, completed: true) }
+    before do
+      todo_1
+      todo_2
+    end
+    it "returns the list of TODOs" do
+      get :index
+      expect(response).to render_template(:index)
+    end
   end
 
   describe "create" do
@@ -34,8 +39,9 @@ RSpec.describe TodosController, type: :controller do
     context "with a valid todo" do
       let(:todo) { create(:todo, completed: false) }
       it "deletes the todo" do
-        expect { delete :destroy, params: { id: todo.id }, as: :turbo_stream }.to change { Todo.count }.by(-1)
+        delete :destroy, params: { id: todo.id }, as: :turbo_stream
         expect(response).to render_template(:destroy)
+        expect(Todo.count).to be(0)
       end
     end
   end
