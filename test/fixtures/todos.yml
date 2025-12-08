@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+todo_one:
+  title: test
+  completed: false
+
+todo_completed:
+  title: completed todo
+  completed: true

@@ -18,4 +18,15 @@ RSpec.describe TodosController, type: :controller do
       end
     end
   end
+
+  describe "update", focus: true do
+    context "with valid data" do
+      let(:todo) { create(:todo, completed: false) }
+      let(:valid_params) { { todo: { completed: true } } }
+      it "updates the model and renders the turbo stream" do
+        patch :update, params: { id: todo.id, todo: valid_params }, as: :turbo_stream
+        expect { todo.reload.complete }.to equal? true
+      end
+    end
+  end
 end
